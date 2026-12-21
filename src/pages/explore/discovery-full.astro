@@ -149,10 +149,7 @@ const livingMoments = [
             <path d="M21.8 20.1 C19.6 19.6, 18.2 18.2, 18.0 16.5 C19.8 16.8, 21.1 18.0, 21.8 20.1 Z" fill="#142038" />
             <path d="M22.2 20.1 C24.4 19.6, 25.8 18.2, 26.0 16.5 C24.2 16.8, 22.9 18.0, 22.2 20.1 Z" fill="#142038" />
           </svg>
-          <span class="wordmark-a">
-            <span class="wm-a-top">The</span>
-            <span class="wm-a-main">Auro School</span>
-          </span>
+          <span class="wordmark-a">The Auro School</span>
         </a>
 
         <nav class="primary-nav" aria-label="Primary navigation">
@@ -536,10 +533,7 @@ const livingMoments = [
                 <path d="M21.8 20.1 C19.6 19.6, 18.2 18.2, 18.0 16.5 C19.8 16.8, 21.1 18.0, 21.8 20.1 Z" fill="#faf7f0" />
                 <path d="M22.2 20.1 C24.4 19.6, 25.8 18.2, 26.0 16.5 C24.2 16.8, 22.9 18.0, 22.2 20.1 Z" fill="#faf7f0" />
               </svg>
-              <span class="wordmark-a">
-                <span class="wm-a-top wm-gold">The</span>
-                <span class="wm-a-main wm-light">Auro School</span>
-              </span>
+              <span class="wordmark-a wm-light">The Auro School</span>
             </a>
             <p class="footer-tagline">
               Part of AuroSchools under the guidance of Sri Aurobindo Society, Pondicherry. Managed by Sri Aurobindo Complex Trust, Bengaluru.
@@ -847,25 +841,13 @@ const livingMoments = [
         flex-shrink: 0;
       }
       .wordmark-a {
-        display: flex;
-        flex-direction: column;
-        line-height: 1;
-        gap: 3px;
-      }
-      .wm-a-top {
-        font-size: 9.5px;
-        font-weight: 700;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-        color: var(--emerald);
-      }
-      .wm-a-main {
         font-size: 20px;
         font-weight: 700;
+        line-height: 1;
         letter-spacing: -0.03em;
         color: var(--ink);
+        white-space: nowrap;
       }
-      .wm-gold { color: var(--gold); }
       .wm-light { color: #faf7f0; }
 
       /* Primary CTA */
@@ -1809,9 +1791,8 @@ const livingMoments = [
           height: 70px;
           padding: 0 22px;
         }
-        .mark-a { height: 28px; }
-        .wm-a-top { font-size: 8px; }
-        .wm-a-main { font-size: 16.5px; }
+        .mark-a { height: 30px; }
+        .wordmark-a { font-size: 17px; }
         .primary-nav { display: none; }
         .menu-toggle { display: inline-flex; }
 
