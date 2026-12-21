@@ -1,0 +1,568 @@
+/* Prototype C: The Light — Integral Education, Expressive Typography & Diyas */
+
+.light-page {
+  --ivory: #fbf9f4;
+  --ivory-warm: #f3ede0;
+  --indigo: #152030;
+  --indigo-soft: #213148;
+  --gold: #c28629;
+  --gold-bright: #e0ad58;
+  --slate: #505b68;
+  --terracotta: #a8553a;
+  --hairline: rgba(21, 32, 48, 0.14);
+  background: var(--ivory);
+  color: var(--indigo);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.lt-serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Museum-Grade Quiet Header */
+.lt-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(251, 249, 244, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lt-header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.95rem 1.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.lt-brand img {
+  height: 34px;
+  width: auto;
+}
+
+.lt-nav {
+  display: flex;
+  justify-content: center;
+  gap: 2.25rem;
+}
+
+.lt-nav a {
+  text-decoration: none;
+  color: var(--indigo);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 200ms ease;
+}
+
+.lt-nav a:hover {
+  color: var(--gold);
+}
+
+.lt-visit-link {
+  text-decoration: none;
+  color: var(--indigo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--gold);
+  padding-bottom: 0.2rem;
+  transition: color 200ms ease;
+}
+
+.lt-visit-link:hover {
+  color: var(--gold);
+}
+
+.lt-menu-btn {
+  display: none;
+  justify-self: end;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--indigo);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lt-mobile-drawer {
+  display: none;
+  background: var(--indigo);
+  color: var(--ivory);
+  padding: 2rem 1.35rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.lt-mobile-drawer.is-open {
+  display: block;
+}
+
+.lt-mobile-links {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.lt-mobile-links a {
+  color: var(--ivory);
+  text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.65rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(251, 249, 244, 0.14);
+}
+
+/* Opening Illuminated Horizon — Typographic First */
+.lt-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 1.65rem 1.5rem 0;
+  background: radial-gradient(
+    ellipse 60% 42% at 50% 8%,
+    rgba(224, 173, 88, 0.2) 0%,
+    rgba(251, 249, 244, 0) 72%
+  );
+}
+
+.lt-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.lt-compass-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+}
+
+.lt-compass-svg {
+  width: 44px;
+  height: 44px;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lt-hero:hover .lt-compass-svg {
+  transform: rotate(15deg);
+}
+
+.lt-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 1rem;
+}
+
+.lt-headline {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.4rem, 4.3vw, 3.95rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  margin: 0 auto 0.9rem;
+  max-width: 22ch;
+  color: var(--indigo);
+}
+
+.lt-headline em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.lt-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--slate);
+  max-width: 56ch;
+  margin: 0 auto 1.25rem;
+}
+
+.lt-hero-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.45rem;
+}
+
+.lt-btn-indigo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--indigo);
+  color: var(--ivory);
+  text-decoration: none;
+  padding: 0.8rem 1.55rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 200ms ease;
+}
+
+.lt-btn-indigo:hover {
+  background: var(--indigo-soft);
+}
+
+.lt-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: #151b24;
+  text-decoration: none;
+  padding: 0.82rem 1.55rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: filter 200ms ease;
+}
+
+.lt-btn-gold:hover {
+  filter: brightness(1.08);
+}
+
+/* Cinematic Illuminated Horizon Band */
+.lt-horizon-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.25rem;
+}
+
+.lt-horizon-frame {
+  position: relative;
+  overflow: hidden;
+  background: #ece5d5;
+}
+
+.lt-horizon-frame img {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.lt-horizon-fallback {
+  aspect-ratio: 21 / 9;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.lt-horizon-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lt-horizon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 0 2.5rem;
+  font-size: 0.76rem;
+  color: var(--slate);
+  letter-spacing: 0.04em;
+}
+
+/* Section 2: Deep Indigo — Five Dimensions of Integral Education */
+.lt-integral-band {
+  background: var(--indigo);
+  color: var(--ivory);
+  padding: 5.25rem 1.5rem;
+}
+
+.lt-integral-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+  gap: 4rem;
+  align-items: center;
+}
+
+.lt-diagram-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lt-rings-svg {
+  width: min(340px, 100%);
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+
+.lt-ring {
+  fill: none;
+  stroke: rgba(251, 249, 244, 0.2);
+  stroke-width: 1.25;
+  transition: stroke 320ms ease, stroke-width 320ms ease;
+}
+
+.lt-ring.is-lit {
+  stroke: var(--gold-bright);
+  stroke-width: 2.5;
+}
+
+.lt-diagram-caption {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.lt-integral-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0.5rem 0 1.75rem;
+}
+
+.lt-dim-list {
+  border-top: 1px solid rgba(251, 249, 244, 0.16);
+}
+
+.lt-dim-item {
+  border-bottom: 1px solid rgba(251, 249, 244, 0.16);
+}
+
+.lt-dim-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--ivory);
+  padding: 1.05rem 0;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: baseline;
+  text-align: left;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.lt-dim-btn:hover,
+.lt-dim-btn.is-active {
+  color: var(--gold-bright);
+}
+
+.lt-dim-num {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+}
+
+.lt-dim-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.lt-dim-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ba8b8;
+}
+
+.lt-dim-body {
+  display: none;
+  padding: 0 0 1.25rem 44px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #cfd6df;
+  max-width: 52ch;
+}
+
+.lt-dim-item.is-active .lt-dim-body {
+  display: block;
+}
+
+/* Section 3: Lineage, Civic Credibility & Quiet Invitation */
+.lt-lineage-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 5.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 4rem;
+  align-items: start;
+}
+
+.lt-lineage-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.lt-lineage-media figure {
+  margin: 0;
+  background: var(--ivory-warm);
+  padding: 8px;
+  border: 1px solid var(--hairline);
+}
+
+.lt-lineage-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.lt-lineage-media figcaption {
+  padding-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--slate);
+}
+
+.lt-monograph-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.65rem;
+  line-height: 1.35;
+  color: var(--indigo);
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--gold);
+}
+
+.lt-proof-list {
+  border-top: 1px solid var(--indigo);
+  margin-bottom: 2.25rem;
+}
+
+.lt-proof-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.9rem;
+}
+
+.lt-proof-k {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+.lt-proof-v {
+  text-align: right;
+  color: var(--indigo);
+  font-weight: 500;
+}
+
+.lt-invite-panel {
+  background: var(--ivory-warm);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--gold);
+  padding: 2rem;
+}
+
+.lt-footer-note {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--slate);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .lt-integral-inner,
+  .lt-lineage-section {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .lt-rings-svg {
+    width: 240px;
+  }
+}
+
+@media (max-width: 820px) {
+  .lt-header-inner {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .lt-nav,
+  .lt-visit-link {
+    display: none;
+  }
+  .lt-menu-btn {
+    display: inline-flex;
+  }
+  .lt-hero {
+    padding: 1.75rem 1.15rem 0;
+  }
+  .lt-compass-svg {
+    width: 42px;
+    height: 42px;
+  }
+  .lt-headline {
+    font-size: 2.25rem;
+    max-width: 16ch;
+  }
+  .lt-sub {
+    font-size: 0.93rem;
+    margin-bottom: 1.35rem;
+  }
+  .lt-hero-actions {
+    margin-bottom: 1.5rem;
+  }
+  .lt-horizon-frame img,
+  .lt-horizon-fallback {
+    aspect-ratio: 16 / 10;
+  }
+  .lt-integral-band,
+  .lt-lineage-section {
+    padding: 3.25rem 1.15rem;
+  }
+  .lt-dim-btn {
+    grid-template-columns: 34px 1fr;
+  }
+  .lt-dim-tag {
+    display: none;
+  }
+  .lt-dim-body {
+    padding-left: 34px;
+  }
+  .lt-lineage-media {
+    grid-template-columns: 1fr;
+  }
+  .lt-proof-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .lt-proof-v {
+    text-align: left;
+  }
+  .lt-footer-note {
+    padding: 1.25rem 1.15rem;
+  }
+}

@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SCHOOL_ASSETS } from '../../data/assets';
+---
+
+<BaseLayout
+  title="Explore Creative Prototypes — The Auro School (Phase 3)"
+  description="Exploration index comparing three genuinely different opening experiences for The Auro School."
+  activeRoute="index"
+>
+  <main class="ex-page">
+    <div class="ex-container">
+      <header class="ex-header">
+        <div class="ex-brand-row">
+          <img src={SCHOOL_ASSETS.logoPrimary.src} alt={SCHOOL_ASSETS.logoPrimary.alt} />
+          <span class="ex-tag">Phase 3 · Creative Prototyping &amp; Visual Exploration</span>
+        </div>
+        <h1>Three opening interpretations of The Auro School.</h1>
+        <p class="ex-intro">
+          Each prototype translates the approved synthesis—<em>Living Courtyard</em> architectural identity,
+          <em>Unhurried Wonder</em> childhood warmth, <em>Quiet Light</em> editorial depth, and
+          <em>Contemporary Civic Academy</em> clarity—through a genuinely different opening composition,
+          typographic voice, and interactive rhythm.
+        </p>
+      </header>
+
+      <section class="ex-grid" aria-label="Prototype comparisons">
+        <!-- Prototype A -->
+        <article class="ex-card">
+          <a href="/explore/courtyard" class="ex-thumb-link">
+            <div class="ex-thumb ex-thumb-a">
+              <div class="ex-mini-louvers" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <img src={SCHOOL_ASSETS.campusFacade.src} alt="Preview of Prototype A: The Courtyard" />
+            </div>
+          </a>
+          <div class="ex-card-body">
+            <div class="ex-meta">Prototype A · /explore/courtyard</div>
+            <h2>The Courtyard</h2>
+            <p>
+              Architectural portal opening framed by terracotta jali louvers, warm limestone mattes,
+              Newsreader serif typography, and an interactive space-to-childhood aperture switcher.
+            </p>
+            <div class="ex-swatches" aria-label="Colour palette">
+              <span style="background:#f3eee6"></span>
+              <span style="background:#b55635"></span>
+              <span style="background:#1a2636"></span>
+              <span style="background:#465f4b"></span>
+            </div>
+            <a href="/explore/courtyard" class="ex-open-btn">Open The Courtyard →</a>
+          </div>
+        </article>
+
+        <!-- Prototype B -->
+        <article class="ex-card">
+          <a href="/explore/wonder" class="ex-thumb-link">
+            <div class="ex-thumb ex-thumb-b" data-clearance="approval-required">
+              <div class="asset-live-img" style="width:100%; height:100%; position:relative;">
+                <img src={SCHOOL_ASSETS.projectLearning.src} alt="Preview of Prototype B: The Wonder" />
+                <span class="approval-marker">IMG-065 · Approval req</span>
+              </div>
+              <div class="asset-safe-fallback" style="width:100%; height:100%; background:#1f4332; align-items:center; justify-content:center; color:#f7f3e9; padding:1rem; text-align:center;">
+                <span style="font-family:'Fraunces',serif; font-size:1.1rem;">Unhurried Discovery (External-Safe)</span>
+              </div>
+            </div>
+          </a>
+          <div class="ex-card-body">
+            <div class="ex-meta">Prototype B · /explore/wonder</div>
+            <h2>The Wonder</h2>
+            <p>
+              Tactile field-journal opening grounded in curiosity and movement—Fraunces optical serif,
+              botanical forest and marigold palette, interactive “Follow a Question” strip, and daily rhythms.
+            </p>
+            <div class="ex-swatches" aria-label="Colour palette">
+              <span style="background:#f7f3e9"></span>
+              <span style="background:#1f4332"></span>
+              <span style="background:#d68628"></span>
+              <span style="background:#bd583b"></span>
+            </div>
+            <a href="/explore/wonder" class="ex-open-btn">Open The Wonder →</a>
+          </div>
+        </article>
+
+        <!-- Prototype C -->
+        <article class="ex-card">
+          <a href="/explore/light" class="ex-thumb-link">
+            <div class="ex-thumb ex-thumb-c" data-clearance="approval-required">
+              <div class="asset-live-img" style="width:100%; height:100%; position:relative;">
+                <img src={SCHOOL_ASSETS.sunlitLibrary.src} alt="Preview of Prototype C: The Light" />
+                <span class="approval-marker">IMG-096 · Approval req</span>
+              </div>
+              <div class="asset-safe-fallback" style="width:100%; height:100%;">
+                <img src={SCHOOL_ASSETS.courtyardWide.src} alt="External-safe courtyard view for Prototype C" />
+              </div>
+            </div>
+          </a>
+          <div class="ex-card-body">
+            <div class="ex-meta">Prototype C · /explore/light</div>
+            <h2>The Light</h2>
+            <p>
+              Typographic-first illuminated horizon celebrating teachers as diyas—Cormorant Garamond and
+              IBM Plex Sans, 12-ray geometric mark, and an interactive 5-ring Integral Education diagram.
+            </p>
+            <div class="ex-swatches" aria-label="Colour palette">
+              <span style="background:#fbf9f4"></span>
+              <span style="background:#152030"></span>
+              <span style="background:#c28629"></span>
+              <span style="background:#505b68"></span>
+            </div>
+            <a href="/explore/light" class="ex-open-btn">Open The Light →</a>
+          </div>
+        </article>
+      </section>
+
+      <footer class="ex-footer">
+        <p>
+          <strong>Asset Governance Note:</strong> Use the top bar toggle to switch between
+          <em>Internal Media (Approval Flagged)</em> and <em>External-Safe Mode (No Student Photos)</em>
+          at any time. Not for public deployment.
+        </p>
+      </footer>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .ex-page {
+    min-height: calc(100vh - 38px);
+    background: #f4efe6;
+    color: #1e2328;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    padding: 3rem 1.5rem 4rem;
+  }
+  .ex-container {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .ex-header {
+    max-width: 780px;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(30, 35, 40, 0.14);
+  }
+  .ex-brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .ex-brand-row img {
+    height: 36px;
+    width: auto;
+  }
+  .ex-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b55635;
+    border-left: 1px solid rgba(30, 35, 40, 0.2);
+    padding-left: 1rem;
+  }
+  .ex-header h1 {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.08;
+    margin: 0 0 1rem;
+  }
+  .ex-intro {
+    font-size: 1rem;
+    line-height: 1.68;
+    color: #525961;
+    margin: 0;
+  }
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .ex-card {
+    background: #fbf8f2;
+    border: 1px solid rgba(30, 35, 40, 0.14);
+    display: flex;
+    flex-direction: column;
+  }
+  .ex-thumb-link {
+    display: block;
+    text-decoration: none;
+  }
+  .ex-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #e8e0d2;
+  }
+  .ex-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+  .ex-card:hover .ex-thumb img {
+    transform: scale(1.03);
+  }
+  .ex-thumb-a {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+  }
+  .ex-mini-louvers {
+    background: #eae2d5;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+  }
+  .ex-mini-louvers span {
+    display: block;
+    height: 12px;
+    background: #b55635;
+  }
+  .ex-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .ex-meta {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b55635;
+    margin-bottom: 0.45rem;
+  }
+  .ex-card-body h2 {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin: 0 0 0.65rem;
+  }
+  .ex-card-body p {
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: #575e66;
+    margin: 0 0 1.25rem;
+    flex: 1;
+  }
+  .ex-swatches {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .ex-swatches span {
+    width: 24px;
+    height: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+  .ex-open-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #1e2328;
+    color: #fbf8f2;
+    text-decoration: none;
+    padding: 0.78rem 1.2rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: background 200ms ease;
+  }
+  .ex-open-btn:hover {
+    background: #b55635;
+  }
+  .ex-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(30, 35, 40, 0.14);
+    font-size: 0.82rem;
+    color: #575e66;
+  }
+  @media (max-width: 960px) {
+    .ex-grid {
+      grid-template-columns: 1fr;
+    }
+    .ex-page {
+      padding: 2rem 1.15rem 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/courtyard.css';
+import { SCHOOL_ASSETS, VERIFIED_FACTS } from '../../data/assets';
+---
+
+<BaseLayout
+  title="Prototype A: The Courtyard — The Auro School"
+  description="Architectural and spatial opening exploration for The Auro School."
+  activeRoute="courtyard"
+  bodyClass="courtyard-page"
+>
+  <header class="ct-header">
+    <div class="ct-header-inner">
+      <a href="#top" class="ct-brand" aria-label="The Auro School home">
+        <img src={SCHOOL_ASSETS.logoPrimary.src} alt={SCHOOL_ASSETS.logoPrimary.alt} />
+        <div class="ct-brand-meta">
+          <span class="ct-brand-kn ct-kannada">{VERIFIED_FACTS.kannadaName}</span>
+          <span class="ct-brand-sub">Kanakapura Road · Bengaluru</span>
+        </div>
+      </a>
+
+      <nav class="ct-nav" aria-label="Primary navigation">
+        <a href="#spaces">Campus &amp; Spaces</a>
+        <a href="#foundations">Integral Education</a>
+        <a href="#foundations">Academics</a>
+        <a href="#visit">Admissions</a>
+      </nav>
+
+      <a href="#visit" class="ct-cta-btn ct-header-cta">Visit Campus</a>
+
+      <button
+        type="button"
+        class="ct-menu-btn"
+        id="ct-menu-toggle"
+        aria-expanded="false"
+        aria-controls="ct-mobile-drawer"
+      >
+        Menu
+      </button>
+    </div>
+
+    <div class="ct-mobile-drawer" id="ct-mobile-drawer" aria-label="Mobile navigation">
+      <div class="ct-mobile-links">
+        <a href="#spaces">Campus &amp; Spaces</a>
+        <a href="#foundations">Integral Education</a>
+        <a href="#foundations">Academics &amp; CBSE</a>
+        <a href="#visit">Admissions &amp; Visit</a>
+      </div>
+      <p class="ct-mobile-meta">
+        {VERIFIED_FACTS.kannadaName} · {VERIFIED_FACTS.cbseAffiliation}<br />
+        {VERIFIED_FACTS.locationDetail}
+      </p>
+      <a href="#visit" class="ct-cta-btn" style="width: 100%; justify-content: center;">
+        Book a Campus Visit
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- OPENING VIEWPORT: Architectural Louver Threshold -->
+    <section class="ct-hero" aria-label="Opening architectural welcome">
+      <aside class="ct-louver-rail" aria-hidden="true">
+        <div class="ct-louvers">
+          <div class="ct-louver-fin"></div>
+          <div class="ct-louver-fin"></div>
+          <div class="ct-louver-fin"></div>
+          <div class="ct-louver-fin"></div>
+          <div class="ct-louver-fin"></div>
+          <div class="ct-louver-fin"></div>
+          <div class="ct-louver-fin"></div>
+          <div class="ct-louver-fin"></div>
+        </div>
+        <span class="ct-rail-vertical-label">Terracotta · Light · Courtyard</span>
+      </aside>
+
+      <div class="ct-hero-main">
+        <div class="ct-hero-top">
+          <div>
+            <p class="ct-kicker">Integral Education · Sri Aurobindo Society</p>
+            <h1 class="ct-headline">
+              Step into a school shaped by <em>light, earth,</em> and quiet attention.
+            </h1>
+          </div>
+          <div class="ct-hero-aside">
+            <p class="ct-hero-lead">
+              Along Kanakapura Road, The Auro School pairs open-air courtyard architecture with
+              small classes and CBSE academic continuity—so childhood unfolds without hurry.
+            </p>
+            <div class="ct-hero-actions">
+              <a href="#visit" class="ct-cta-btn">Book a Campus Visit</a>
+              <a href="#spaces" class="ct-link-underline">Explore the spaces</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ct-portal-wrap">
+          <figure class="ct-portal-frame" style="margin: 0;">
+            <img
+              src={SCHOOL_ASSETS.campusFacade.src}
+              alt={SCHOOL_ASSETS.campusFacade.alt}
+            />
+            <figcaption class="ct-portal-caption">
+              <span>01 / Arrival Courtyard — Terracotta louvers, planters &amp; natural ventilation</span>
+              <span>{SCHOOL_ASSETS.campusFacade.id} · Verified Campus</span>
+            </figcaption>
+          </figure>
+
+          <div class="ct-portal-specs" aria-label="Key verified school facts">
+            <div class="ct-spec-item">
+              <div class="ct-spec-label">Affiliation</div>
+              <div class="ct-spec-val">CBSE Secondary<br />No. 831544</div>
+            </div>
+            <div class="ct-spec-item">
+              <div class="ct-spec-label">Learning Scale</div>
+              <div class="ct-spec-val">Max 25 students per class</div>
+            </div>
+            <div class="ct-spec-item">
+              <div class="ct-spec-label">Campus &amp; Place</div>
+              <div class="ct-spec-val">2.3 acres on Kanakapura Road</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 2: Interactive Architectural Aperture -->
+    <section class="ct-section" id="spaces">
+      <div class="ct-sec-head">
+        <div class="ct-sec-num">01 / Space &amp; Childhood</div>
+        <h2 class="ct-sec-title">
+          Architecture here is not a backdrop—it sets the rhythm of how children breathe, gather, and focus.
+        </h2>
+      </div>
+
+      <div class="ct-aperture-grid">
+        <div class="ct-aperture-stage" aria-live="polite">
+          <div class="ct-stage-panel is-active" data-ct-panel="facade">
+            <img src={SCHOOL_ASSETS.campusFacade.src} alt={SCHOOL_ASSETS.campusFacade.alt} />
+            <div class="ct-portal-caption">
+              <span>Arrival facade framed by terracotta planters and deep brick screens</span>
+              <span>{SCHOOL_ASSETS.campusFacade.id}</span>
+            </div>
+          </div>
+
+          <div class="ct-stage-panel" data-ct-panel="courtyard">
+            <img src={SCHOOL_ASSETS.courtyardWide.src} alt={SCHOOL_ASSETS.courtyardWide.alt} />
+            <div class="ct-portal-caption">
+              <span>Central courtyard and amphitheatre steps where the whole school gathers</span>
+              <span>{SCHOOL_ASSETS.courtyardWide.id}</span>
+            </div>
+          </div>
+
+          <div class="ct-stage-panel" data-ct-panel="library" data-clearance="approval-required">
+            <div style="position: relative;" class="asset-live-img">
+              <img src={SCHOOL_ASSETS.sunlitLibrary.src} alt={SCHOOL_ASSETS.sunlitLibrary.alt} />
+              <span class="approval-marker">IMG-096 · Student photo (Approval required)</span>
+            </div>
+            <div class="ct-stage-fallback asset-safe-fallback">
+              <span class="ct-spec-label">External-Safe Placeholder · IMG-096 Excluded</span>
+              <h3 class="ct-serif" style="font-size: 1.65rem; font-weight: 400; margin: 0;">
+                Sunlit Library &amp; Quiet Study
+              </h3>
+              <p style="margin: 0; max-width: 44ch; color: #cfd6dd; font-size: 0.92rem; line-height: 1.6;">
+                In external presentations prior to parent media consent, this slot uses architectural interior photography of the wooden reading tables and bookshelves.
+              </p>
+            </div>
+            <div class="ct-portal-caption">
+              <span>Quiet reading and reflection around natural-wood library tables</span>
+              <span>{SCHOOL_ASSETS.sunlitLibrary.id}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ct-aperture-tabs" role="tablist" aria-label="Campus spaces">
+          <button type="button" class="ct-tab-btn is-active" role="tab" aria-selected="true" data-ct-tab="facade">
+            <span class="ct-tab-eyebrow">01 · Threshold</span>
+            <span class="ct-tab-title">Terracotta Louvers &amp; Filtered Daylight</span>
+            <span class="ct-tab-desc">
+              Vertical brick fins soften the Bengaluru sun and draw fresh air across corridors, keeping classrooms bright and calm without harsh glare.
+            </span>
+          </button>
+
+          <button type="button" class="ct-tab-btn" role="tab" aria-selected="false" data-ct-tab="courtyard">
+            <span class="ct-tab-eyebrow">02 · Gathering</span>
+            <span class="ct-tab-title">The Central Courtyard &amp; Steps</span>
+            <span class="ct-tab-desc">
+              Instead of closed hallways, classrooms open onto a sunlit central courtyard—giving children room for morning stillness, dialogue, and movement.
+            </span>
+          </button>
+
+          <button type="button" class="ct-tab-btn" role="tab" aria-selected="false" data-ct-tab="library">
+            <span class="ct-tab-eyebrow">03 · Quiet Focus</span>
+            <span class="ct-tab-title">Classrooms, Labs &amp; Sunlit Library</span>
+            <span class="ct-tab-desc">
+              With 22 classrooms, 5 dedicated labs, and classes capped at 25 students, teachers—called diyas—guide each child with unhurried attention.
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 3: Institutional Foundations & Campus Visit -->
+    <section class="ct-section" id="foundations" style="border-bottom: none;">
+      <div class="ct-sec-head">
+        <div class="ct-sec-num">02 / Credibility &amp; Visit</div>
+        <h2 class="ct-sec-title">
+          A young school with deep institutional roots and transparent CBSE continuity.
+        </h2>
+      </div>
+
+      <div class="ct-ledger">
+        <div class="ct-ledger-col">
+          <div class="ct-ledger-label">Lineage</div>
+          <h3 class="ct-ledger-heading">Sri Aurobindo Society</h3>
+          <p class="ct-ledger-text">
+            Part of the AuroSchools network and managed by Sri Aurobindo Complex Trust, Bengaluru.
+          </p>
+        </div>
+
+        <div class="ct-ledger-col">
+          <div class="ct-ledger-label">Academics</div>
+          <h3 class="ct-ledger-heading">CBSE Affiliated</h3>
+          <p class="ct-ledger-text">
+            Independent Secondary Level Affiliation No. 831544 ({VERIFIED_FACTS.schoolCode}; {VERIFIED_FACTS.udise}).
+          </p>
+        </div>
+
+        <div class="ct-ledger-col">
+          <div class="ct-ledger-label">Mentorship</div>
+          <h3 class="ct-ledger-heading">Experienced Diyas</h3>
+          <p class="ct-ledger-text">
+            Led by Principal Mr. Timmanna Ganapati Hegde (29 yrs teaching), Vice-Principal Parvathi V, Special Educator &amp; Counselor.
+          </p>
+        </div>
+
+        <div class="ct-ledger-col">
+          <div class="ct-ledger-label">Environment</div>
+          <h3 class="ct-ledger-heading">2.3-Acre Campus</h3>
+          <p class="ct-ledger-text">
+            22 classrooms and 5 labs in Edamadu Village, 10 km past The Art of Living on Kanakapura Main Road.
+          </p>
+        </div>
+      </div>
+
+      <div class="ct-visit-band" id="visit">
+        <div>
+          <p class="ct-kicker" style="color: #d8a35d; margin-bottom: 0.75rem;">Admissions &amp; Campus Visits</p>
+          <h2 class="ct-visit-title">Walk the courtyard and meet our diyas in person.</h2>
+          <p class="ct-visit-sub">
+            The clearest way to understand Integral Education is to experience a school morning—see the classrooms, ask practical questions about CBSE progression, and feel the pace of the campus.
+          </p>
+        </div>
+
+        <div class="ct-visit-box">
+          <div class="ct-spec-label" style="margin-bottom: 0.6rem;">Preferred Visit Window (Prototype Preview)</div>
+          <div class="ct-slot-row" role="group" aria-label="Preferred visit window">
+            <button type="button" class="ct-slot-btn is-active" data-slot="weekday">Weekday Morning</button>
+            <button type="button" class="ct-slot-btn" data-slot="saturday">Saturday Tour</button>
+          </div>
+          <p class="ct-slot-note" id="ct-slot-note">
+            Observe live classroom rhythms, meet the Principal and admissions team, and walk the courtyard.
+          </p>
+          <a href="#visit" class="ct-cta-btn" style="width: 100%; justify-content: center;">
+            Request a Campus Visit →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ct-footer-note">
+    <span>Prototype A · The Courtyard — Exploratory Opening Study (Not Production)</span>
+    <span>The Auro School · {VERIFIED_FACTS.locationShort}</span>
+  </footer>
+</BaseLayout>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('ct-menu-toggle');
+  const drawer = document.getElementById('ct-mobile-drawer');
+  menuBtn?.addEventListener('click', () => {
+    const open = drawer?.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', String(Boolean(open)));
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+  });
+
+  // Architectural aperture switcher
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-ct-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-ct-panel]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.ctTab;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('is-active', p.dataset.ctPanel === target);
+      });
+    });
+  });
+
+  // Visit slot preview interaction
+  const slotBtns = document.querySelectorAll<HTMLButtonElement>('[data-slot]');
+  const slotNote = document.getElementById('ct-slot-note');
+  const slotCopy: Record<string, string> = {
+    weekday: 'Observe live classroom rhythms, meet the Principal and admissions team, and walk the courtyard.',
+    saturday: 'A relaxed weekend walkthrough of the campus, labs, and Integral Education approach for visiting families.',
+  };
+  slotBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      slotBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      if (slotNote && btn.dataset.slot) {
+        slotNote.textContent = slotCopy[btn.dataset.slot];
+      }
+    });
+  });
+</script>

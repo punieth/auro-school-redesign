@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/wonder.css';
+import { SCHOOL_ASSETS, VERIFIED_FACTS } from '../../data/assets';
+---
+
+<BaseLayout
+  title="Prototype B: The Wonder — The Auro School"
+  description="Childhood, curiosity, and unhurried discovery opening exploration for The Auro School."
+  activeRoute="wonder"
+  bodyClass="wonder-page"
+>
+  <header class="wn-header">
+    <div class="wn-header-inner">
+      <a href="#top" class="wn-brand" aria-label="The Auro School home">
+        <img src={SCHOOL_ASSETS.logoPrimary.src} alt={SCHOOL_ASSETS.logoPrimary.alt} />
+      </a>
+
+      <nav class="wn-nav" aria-label="Primary navigation">
+        <a href="#rhythm">A School Day</a>
+        <a href="#rhythm">Discovery &amp; Arts</a>
+        <a href="#grounded">Our Diyas</a>
+        <a href="#visit">Admissions</a>
+      </nav>
+
+      <a href="#visit" class="wn-btn-forest wn-header-cta">See a School Morning</a>
+
+      <button
+        type="button"
+        class="wn-menu-btn"
+        id="wn-menu-toggle"
+        aria-expanded="false"
+        aria-controls="wn-mobile-drawer"
+      >
+        Menu
+      </button>
+    </div>
+
+    <div class="wn-mobile-drawer" id="wn-mobile-drawer" aria-label="Mobile navigation">
+      <div class="wn-mobile-links">
+        <a href="#rhythm">A School Day</a>
+        <a href="#rhythm">Discovery &amp; Arts</a>
+        <a href="#grounded">Our Diyas &amp; CBSE</a>
+        <a href="#visit">Plan a Morning Visit</a>
+      </div>
+      <a href="#visit" class="wn-btn-marigold" style="width: 100%; justify-content: center;">
+        Plan a Morning Visit →
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- OPENING FIELD-JOURNAL CANVAS -->
+    <section class="wn-hero" aria-label="Opening curiosity canvas">
+      <!-- Hand-crafted organic discovery line SVG -->
+      <svg class="wn-botanical-bg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <path
+          d="M40 520 C160 440, 220 260, 360 220 C470 188, 520 110, 560 40"
+          stroke="#bd583b"
+          stroke-width="1.5"
+          stroke-dasharray="6 8"
+          opacity="0.45"
+        />
+        <circle cx="360" cy="220" r="88" stroke="#1f4332" stroke-width="1.2" opacity="0.22" />
+        <circle cx="360" cy="220" r="142" stroke="#d68628" stroke-width="1" stroke-dasharray="4 6" opacity="0.3" />
+        <path
+          d="M360 132 C382 175, 405 198, 448 220 C405 242, 382 265, 360 308 C338 265, 315 242, 272 220 C315 198, 338 175, 360 132 Z"
+          stroke="#1f4332"
+          stroke-width="1.2"
+          opacity="0.2"
+        />
+      </svg>
+
+      <div class="wn-hero-inner">
+        <div class="wn-hero-copy">
+          <p class="wn-eyebrow">The Auro School · Kanakapura Road, Bengaluru</p>
+          <h1 class="wn-headline">
+            Where a child’s <em>questions</em> have room to grow.
+          </h1>
+          <p class="wn-lead">
+            Rooted in Sri Aurobindo’s Integral Education and backed by CBSE affiliation, our
+            2.3-acre campus gives children space to build, move, reflect, and learn at a human pace.
+          </p>
+
+          <div class="wn-hero-cta-row">
+            <a href="#visit" class="wn-btn-forest">Come See a School Morning</a>
+            <a href="#rhythm" class="wn-subtle-link">Follow a typical day ↓</a>
+          </div>
+
+          <div class="wn-curiosity-box" aria-live="polite">
+            <div class="wn-curiosity-tabs" role="tablist" aria-label="How children learn here">
+              <button type="button" class="wn-q-btn is-active" role="tab" aria-selected="true" data-wn-q="notice">01 Notice</button>
+              <button type="button" class="wn-q-btn" role="tab" aria-selected="false" data-wn-q="build">02 Build</button>
+              <button type="button" class="wn-q-btn" role="tab" aria-selected="false" data-wn-q="move">03 Move</button>
+              <button type="button" class="wn-q-btn" role="tab" aria-selected="false" data-wn-q="reflect">04 Reflect</button>
+            </div>
+            <p class="wn-q-text" id="wn-q-copy">
+              Small classes (max 25 students) mean diyas notice what sparks each child’s attention—before rushing to the next chapter.
+            </p>
+          </div>
+        </div>
+
+        <div class="wn-collage">
+          <div class="wn-frame-primary" data-clearance="approval-required">
+            <div style="position: relative;" class="asset-live-img">
+              <img src={SCHOOL_ASSETS.projectLearning.src} alt={SCHOOL_ASSETS.projectLearning.alt} />
+              <span class="approval-marker">IMG-065 · Student photo (Approval required)</span>
+            </div>
+            <div class="wn-safe-card asset-safe-fallback">
+              <span style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #f0b86e;">External-Safe Illustration Mode · IMG-065</span>
+              <svg viewBox="0 0 280 120" fill="none" style="width: 100%; max-height: 110px;">
+                <circle cx="70" cy="60" r="36" stroke="#f0b86e" stroke-width="1.5" />
+                <rect x="128" y="28" width="64" height="64" rx="8" stroke="#f7f3e9" stroke-width="1.5" />
+                <polygon points="235,24 265,92 205,92" stroke="#dce6e7" stroke-width="1.5" />
+              </svg>
+              <p style="margin: 0; font-size: 0.86rem; line-height: 1.5; color: #d6e0d9;">
+                Hands-on inquiry &amp; tactile projects across 22 classrooms and 5 dedicated labs.
+              </p>
+            </div>
+          </div>
+
+          <div class="wn-frame-secondary">
+            <img src={SCHOOL_ASSETS.campusFacade.src} alt={SCHOOL_ASSETS.campusFacade.alt} />
+          </div>
+
+          <div class="wn-frame-note">
+            <span>2.3 acres of sunlit greenery &amp; terracotta courtyards</span>
+            <span>CBSE Affiliated · No. 831544</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 2: Four Rhythms of an Unhurried Day -->
+    <section class="wn-rhythm-band" id="rhythm">
+      <div class="wn-rhythm-inner">
+        <div class="wn-rhythm-top">
+          <div>
+            <span style="font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: #f0b86e; font-weight: 700;">
+              Daily Childhood at TAS
+            </span>
+            <h2 class="wn-rhythm-title">Four rhythms that shape an unhurried school day.</h2>
+          </div>
+
+          <div class="wn-rhythm-controls" role="tablist" aria-label="Rhythms of the school day">
+            <button type="button" class="wn-day-btn is-active" role="tab" aria-selected="true" data-wn-day="inquiry">Hands-On Inquiry</button>
+            <button type="button" class="wn-day-btn" role="tab" aria-selected="false" data-wn-day="arts">Arts &amp; Expression</button>
+            <button type="button" class="wn-day-btn" role="tab" aria-selected="false" data-wn-day="outdoors">Outdoor Discovery</button>
+            <button type="button" class="wn-day-btn" role="tab" aria-selected="false" data-wn-day="movement">Play &amp; Vitality</button>
+          </div>
+        </div>
+
+        <div class="wn-day-stage" aria-live="polite">
+          <!-- Panel 1 -->
+          <div class="wn-day-panel is-active" data-wn-panel="inquiry">
+            <div class="wn-day-media" data-clearance="approval-required">
+              <div style="position: relative;" class="asset-live-img">
+                <img src={SCHOOL_ASSETS.sunlitLibrary.src} alt={SCHOOL_ASSETS.sunlitLibrary.alt} />
+                <span class="approval-marker">IMG-096 · Student photo (Approval required)</span>
+              </div>
+              <div class="wn-safe-card asset-safe-fallback" style="aspect-ratio: 16/10;">
+                <span class="wn-day-meta">External-Safe Placeholder · IMG-096</span>
+                <p style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin: 0;">Quiet reading tables, 5 dedicated labs &amp; small-group dialogue.</p>
+              </div>
+            </div>
+            <div class="wn-day-copy">
+              <div class="wn-day-meta">Mental &amp; Psychic Growth</div>
+              <h3>Focused reading, labs, and real curiosity—never rote haste.</h3>
+              <p>
+                Whether gathered around the sunlit wooden library table or exploring concepts across five dedicated labs, students are encouraged to understand deeply and ask genuine questions.
+              </p>
+              <p style="font-size: 0.85rem; color: #b7c9be;">
+                Supported by a CBSE curriculum framework and classes capped at 25 students.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 2 -->
+          <div class="wn-day-panel" data-wn-panel="arts">
+            <div class="wn-day-media" data-clearance="approval-required">
+              <div style="position: relative;" class="asset-live-img">
+                <img src={SCHOOL_ASSETS.creativeArts.src} alt={SCHOOL_ASSETS.creativeArts.alt} />
+                <span class="approval-marker">IMG-257 · Student photo (Approval required)</span>
+              </div>
+              <div class="wn-safe-card asset-safe-fallback" style="aspect-ratio: 16/10;">
+                <span class="wn-day-meta">External-Safe Placeholder · IMG-257</span>
+                <p style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin: 0;">Music, movement, theatre &amp; tactile arts woven into every week.</p>
+              </div>
+            </div>
+            <div class="wn-day-copy">
+              <div class="wn-day-meta">Vital &amp; Creative Expression</div>
+              <h3>Imagination treated with the same care as mathematics.</h3>
+              <p>
+                Music, craft, storytelling, and cultural gatherings help children channel energy with sensitivity, confidence, and joy rather than relegating art to a spare period.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 3 -->
+          <div class="wn-day-panel" data-wn-panel="outdoors">
+            <div class="wn-day-media" data-clearance="approval-required">
+              <div style="position: relative;" class="asset-live-img">
+                <img src={SCHOOL_ASSETS.outdoorFieldTrip.src} alt={SCHOOL_ASSETS.outdoorFieldTrip.alt} />
+                <span class="approval-marker">IMG-110 · Student photo (Approval required)</span>
+              </div>
+              <div class="wn-safe-card asset-safe-fallback" style="aspect-ratio: 16/10;">
+                <span class="wn-day-meta">External-Safe Placeholder · IMG-110</span>
+                <p style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin: 0;">Learning that steps beyond classroom walls into Karnataka’s living culture.</p>
+              </div>
+            </div>
+            <div class="wn-day-copy">
+              <div class="wn-day-meta">Experiential Learning</div>
+              <h3>The world outside the gate is part of the classroom.</h3>
+              <p>
+                Located along the green corridor of Kanakapura Road, field trips and outdoor observations connect textbook ideas to local craft, ecology, and community life.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 4 -->
+          <div class="wn-day-panel" data-wn-panel="movement">
+            <div class="wn-day-media" data-clearance="approval-required">
+              <div style="position: relative;" class="asset-live-img">
+                <img src={SCHOOL_ASSETS.outdoorSports.src} alt={SCHOOL_ASSETS.outdoorSports.alt} />
+                <span class="approval-marker">IMG-068 · Student photo (Approval required)</span>
+              </div>
+              <div class="wn-safe-card asset-safe-fallback" style="aspect-ratio: 16/10;">
+                <span class="wn-day-meta">External-Safe Placeholder · IMG-068</span>
+                <p style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin: 0;">Yoga, open-air sports, and healthy physical rhythm every day.</p>
+              </div>
+            </div>
+            <div class="wn-day-copy">
+              <div class="wn-day-meta">Physical Harmony</div>
+              <h3>Strong bodies, steady breath, and joyful teamwork.</h3>
+              <p>
+                In Integral Education, physical education and yoga are foundational—cultivating stamina, coordination, fairness, and quiet inner balance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 3: Small by Choice + Reassurance + CTA -->
+    <section class="wn-trust-section" id="grounded">
+      <div>
+        <p class="wn-eyebrow" style="margin-bottom: 0.4rem;">Warmth Backed by Structure</p>
+        <h2 class="wn-trust-title">Small enough that every child is genuinely known.</h2>
+        <p class="wn-lead" style="margin-bottom: 1.5rem;">
+          Choosing a young school takes trust. At The Auro School, intimate class sizes and
+          warm teachers—called <strong>diyas</strong>—are backed by Sri Aurobindo Society’s
+          heritage and formal CBSE Secondary Level affiliation.
+        </p>
+
+        <div class="wn-visit-card" id="visit">
+          <div>
+            <strong style="display: block; font-family: 'Fraunces', serif; font-size: 1.3rem; margin-bottom: 0.25rem;">
+              Come see a school morning.
+            </strong>
+            <span style="font-size: 0.86rem; color: var(--muted);">
+              Edamadu Village, Kanakapura Main Road (10 km past The Art of Living)
+            </span>
+          </div>
+          <a href="#visit" class="wn-btn-marigold">Plan Your Visit →</a>
+        </div>
+      </div>
+
+      <div class="wn-trust-facts" aria-label="Verified institutional foundations">
+        <div class="wn-fact-row">
+          <div class="wn-fact-key">Affiliation</div>
+          <div class="wn-fact-val">CBSE Independent Secondary Level Affiliation No. 831544 ({VERIFIED_FACTS.schoolCode})</div>
+        </div>
+        <div class="wn-fact-row">
+          <div class="wn-fact-key">Leadership</div>
+          <div class="wn-fact-val">{VERIFIED_FACTS.principal}</div>
+        </div>
+        <div class="wn-fact-row">
+          <div class="wn-fact-key">Child Care</div>
+          <div class="wn-fact-val">{VERIFIED_FACTS.supportTeam}</div>
+        </div>
+        <div class="wn-fact-row">
+          <div class="wn-fact-key">Class Size</div>
+          <div class="wn-fact-val">{VERIFIED_FACTS.classCap} across {VERIFIED_FACTS.facilities}</div>
+        </div>
+        <div class="wn-fact-row">
+          <div class="wn-fact-key">Governance</div>
+          <div class="wn-fact-val">{VERIFIED_FACTS.network} · {VERIFIED_FACTS.trust}</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wn-footer-note">
+    <span>Prototype B · The Wonder — Exploratory Opening Study (Not Production)</span>
+    <span>The Auro School · {VERIFIED_FACTS.locationShort}</span>
+  </footer>
+</BaseLayout>
+
+<script>
+  const wnMenuBtn = document.getElementById('wn-menu-toggle');
+  const wnDrawer = document.getElementById('wn-mobile-drawer');
+  wnMenuBtn?.addEventListener('click', () => {
+    const open = wnDrawer?.classList.toggle('is-open');
+    wnMenuBtn.setAttribute('aria-expanded', String(Boolean(open)));
+    wnMenuBtn.textContent = open ? 'Close' : 'Menu';
+  });
+
+  const qBtns = document.querySelectorAll<HTMLButtonElement>('[data-wn-q]');
+  const qCopy = document.getElementById('wn-q-copy');
+  const qTexts: Record<string, string> = {
+    notice: 'Small classes (max 25 students) mean diyas notice what sparks each child’s attention—before rushing to the next chapter.',
+    build: 'Hands-on classroom projects and five dedicated labs let children test ideas with their hands, not only memorize pages.',
+    move: 'Daily yoga, courtyard play, and outdoor sports treat physical harmony as essential to a healthy mind.',
+    reflect: 'Moments of quiet stillness and reading build focus, empathy, and inner steadiness from the early years upward.',
+  };
+  qBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      qBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (qCopy && btn.dataset.wnQ) {
+        qCopy.textContent = qTexts[btn.dataset.wnQ];
+      }
+    });
+  });
+
+  const dayBtns = document.querySelectorAll<HTMLButtonElement>('[data-wn-day]');
+  const dayPanels = document.querySelectorAll<HTMLElement>('[data-wn-panel]');
+  dayBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.wnDay;
+      dayBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      dayPanels.forEach((p) => {
+        p.classList.toggle('is-active', p.dataset.wnPanel === target);
+      });
+    });
+  });
+</script>

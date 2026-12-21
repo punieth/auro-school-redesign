@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import PolicyBar from '../components/PolicyBar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeRoute?: 'index' | 'courtyard' | 'wonder' | 'light';
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = 'Phase 3 Creative Prototyping — The Auro School',
+  activeRoute = 'index',
+  bodyClass = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-asset-mode="internal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class={bodyClass}>
+    <PolicyBar active={activeRoute} />
+    <slot />
+  </body>
+</html>

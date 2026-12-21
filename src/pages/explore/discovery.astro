@@ -1,0 +1,570 @@
+---
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+
+const navLinks = [
+  { label: 'Philosophy', href: '#philosophy' },
+  { label: 'Learning', href: '#learning' },
+  { label: 'Campus', href: '#campus' },
+  { label: 'Admissions', href: '#admissions' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Auro School — A joyful world of discovery</title>
+    <meta
+      name="description"
+      content="A CBSE school inspired by Integral Education, where children learn through curiosity, creativity and experience."
+    />
+  </head>
+  <body>
+    <div class="hero-stage">
+      <!-- Desktop full-bleed artwork (mirrors approved 1440×900 composition) -->
+      <div class="artwork-layer" aria-hidden="false">
+        <img
+          class="artwork-img"
+          src="/media/illustration-v3-light-expressive.jpg"
+          alt="Conceptual editorial illustration of children exploring nature, science, painting, music, yoga, and reading with a teacher"
+          width="1344"
+          height="756"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+
+      <header class="site-header">
+        <a class="brand" href="/explore/discovery" aria-label="The Auro School — Home">
+          <img
+            class="brand-logo"
+            src="/media/img-001_auro-logo.png"
+            alt="The Auro School"
+            width="567"
+            height="102"
+          />
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          {navLinks.map((item) => (
+            <a class="nav-link" href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </header>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="mobile-nav-inner">
+          {navLinks.map((item) => (
+            <a class="mobile-nav-link" href={item.href}>{item.label}</a>
+          ))}
+        </div>
+      </nav>
+
+      <main class="hero-content">
+        <p class="eyebrow reveal reveal-1">The Auro School · Kanakapura Road</p>
+        <h1 class="headline reveal reveal-2">
+          A joyful world<br />of <em>discovery.</em>
+        </h1>
+        <p class="subcopy reveal reveal-3">
+          A CBSE school inspired by Integral Education, where children learn through curiosity, creativity and experience.
+        </p>
+        <div class="cta-wrap reveal reveal-4">
+          <a class="primary-cta" href="#visit">
+            <span>Book a campus visit</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const label = document.querySelector('.menu-toggle-label');
+
+      if (toggle && mobileNav && label) {
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          mobileNav.hidden = isOpen;
+          label.textContent = isOpen ? 'Menu' : 'Close';
+        });
+
+        mobileNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            toggle.setAttribute('aria-expanded', 'false');
+            mobileNav.hidden = true;
+            label.textContent = 'Menu';
+          });
+        });
+      }
+    </script>
+
+    <style>
+      :root {
+        --paper: #f9f6ed;
+        --ink: #142038;
+        --ink-nav: #1d2b46;
+        --ink-muted: #394862;
+        --coral: #e85437;
+        --emerald: #1f6d4f;
+        --gold: #f7c631;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+      }
+
+      /* Full-bleed hero stage anchored to approved 1440×900 composition */
+      .hero-stage {
+        position: relative;
+        width: 100%;
+        min-height: 100svh;
+        height: 100svh;
+        background-color: var(--paper);
+        overflow: hidden;
+      }
+
+      .artwork-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-color: var(--paper);
+      }
+
+      .artwork-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+      }
+
+      /* Header */
+      .site-header {
+        position: relative;
+        z-index: 20;
+        height: 88px;
+        padding: 0 clamp(24px, 4.444vw, 80px);
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: clamp(44px, 5.833vw, 96px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+
+      .brand-logo {
+        display: block;
+        height: 36px;
+        width: auto;
+        mix-blend-mode: multiply;
+      }
+
+      .primary-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(24px, 2.64vw, 44px);
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--ink-nav);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+        line-height: 1;
+        padding: 8px 0;
+        transition: color 180ms ease;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        color: var(--coral);
+        outline: none;
+      }
+
+      .nav-link:focus-visible,
+      .primary-cta:focus-visible,
+      .brand:focus-visible,
+      .menu-toggle:focus-visible,
+      .mobile-nav-link:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .menu-toggle {
+        display: none;
+        margin-left: auto;
+        background: transparent;
+        border: 0;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 4px;
+        cursor: pointer;
+      }
+
+      .menu-icon {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 20px;
+      }
+
+      .menu-icon span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background-color: var(--ink);
+        transition: transform 200ms ease;
+      }
+
+      .menu-toggle[aria-expanded='true'] .menu-icon span:first-child {
+        transform: translateY(3.5px) rotate(45deg);
+      }
+
+      .menu-toggle[aria-expanded='true'] .menu-icon span:last-child {
+        transform: translateY(-3.5px) rotate(-45deg);
+      }
+
+      .mobile-nav {
+        position: relative;
+        z-index: 19;
+        background-color: var(--paper);
+        border-bottom: 1px solid rgba(20, 32, 56, 0.12);
+      }
+
+      .mobile-nav-inner {
+        padding: 8px 24px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-nav-link {
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 600;
+        padding: 10px 0;
+      }
+
+      /* Hero Typography & Primary CTA */
+      .hero-content {
+        position: absolute;
+        top: clamp(114px, 14.67vh, 168px);
+        left: clamp(24px, 4.444vw, 80px);
+        width: min(720px, 56vw);
+        z-index: 10;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--emerald);
+        margin-bottom: 18px;
+      }
+
+      .headline {
+        font-size: clamp(64px, 6.111vw, 102px);
+        font-weight: 700;
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+        margin-bottom: 22px;
+      }
+
+      .headline em {
+        font-style: normal;
+        color: var(--coral);
+      }
+
+      .subcopy {
+        max-width: 470px;
+        font-size: clamp(16px, 1.18vw, 19px);
+        line-height: 1.58;
+        color: var(--ink-muted);
+        font-weight: 500;
+        margin-bottom: 30px;
+      }
+
+      .primary-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background-color: var(--ink);
+        color: #faf7f0;
+        padding: 16px 28px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        transition: background-color 180ms ease;
+      }
+
+      .primary-cta:hover {
+        background-color: #213458;
+      }
+
+      .cta-arrow {
+        color: var(--gold);
+        display: inline-block;
+        transition: transform 180ms ease;
+      }
+
+      .primary-cta:hover .cta-arrow {
+        transform: translateX(3px);
+      }
+
+      /* Subtle entrance transition (predominantly static) */
+      .reveal {
+        animation: fadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .reveal-1 { animation-delay: 40ms; }
+      .reveal-2 { animation-delay: 90ms; }
+      .reveal-3 { animation-delay: 150ms; }
+      .reveal-4 { animation-delay: 210ms; }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          animation: none;
+        }
+        .nav-link,
+        .primary-cta,
+        .cta-arrow,
+        .menu-icon span {
+          transition: none;
+        }
+      }
+
+      /* Laptop 1280×800 fine-tuning */
+      @media (max-width: 1320px) and (min-width: 1025px) {
+        .site-header {
+          height: 80px;
+        }
+        .hero-content {
+          top: 112px;
+        }
+        .headline {
+          font-size: 76px;
+        }
+        .subcopy {
+          max-width: 430px;
+          font-size: 16px;
+          margin-bottom: 26px;
+        }
+      }
+
+      /* Portrait Tablet (768×1024) & Narrower Desktops */
+      @media (max-width: 1024px) {
+        .hero-stage {
+          height: auto;
+          min-height: 100svh;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .site-header {
+          height: 82px;
+          padding: 0 40px;
+          justify-content: space-between;
+          gap: 24px;
+        }
+
+        .brand-logo {
+          height: 32px;
+        }
+
+        .primary-nav {
+          gap: 28px;
+        }
+
+        .hero-content {
+          position: relative;
+          top: auto;
+          left: auto;
+          width: 100%;
+          padding: 36px 40px 28px;
+          z-index: 10;
+        }
+
+        .headline {
+          font-size: clamp(54px, 8.6vw, 72px);
+          margin-bottom: 20px;
+        }
+
+        .subcopy {
+          max-width: 520px;
+          font-size: 17px;
+          margin-bottom: 28px;
+        }
+
+        .artwork-layer {
+          position: relative;
+          inset: auto;
+          order: 3;
+          margin-top: auto;
+          width: 100%;
+          height: clamp(440px, 52svh, 580px);
+          overflow: hidden;
+          /* Seamless melt at top edge where right-hand trees rise */
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%);
+        }
+
+        .artwork-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 56% bottom;
+        }
+      }
+
+      /* Mobile (430×932, 390×844, 360×800) */
+      @media (max-width: 640px) {
+        .site-header {
+          height: 70px;
+          padding: 0 22px;
+        }
+
+        .brand-logo {
+          height: 27px;
+        }
+
+        .primary-nav {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .hero-content {
+          padding: 24px 22px 20px;
+        }
+
+        .eyebrow {
+          font-size: 11px;
+          letter-spacing: 0.14em;
+          margin-bottom: 14px;
+        }
+
+        .headline {
+          font-size: clamp(42px, 11.8vw, 52px);
+          line-height: 0.96;
+          letter-spacing: -0.04em;
+          margin-bottom: 16px;
+        }
+
+        .subcopy {
+          font-size: 15.5px;
+          line-height: 1.56;
+          margin-bottom: 24px;
+        }
+
+        .primary-cta {
+          padding: 15px 24px;
+          font-size: 14.5px;
+        }
+
+        .artwork-layer {
+          height: clamp(340px, 46svh, 460px);
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 100%);
+        }
+
+        .artwork-img {
+          object-position: 48% bottom;
+        }
+      }
+
+      /* Extra-compact mobile (360×800) */
+      @media (max-width: 375px) {
+        .site-header {
+          height: 64px;
+          padding: 0 18px;
+        }
+
+        .brand-logo {
+          height: 24px;
+        }
+
+        .hero-content {
+          padding: 18px 18px 16px;
+        }
+
+        .headline {
+          font-size: 40px;
+        }
+
+        .subcopy {
+          font-size: 15px;
+          margin-bottom: 20px;
+        }
+
+        .artwork-layer {
+          height: clamp(310px, 44svh, 390px);
+        }
+      }
+    </style>
+  </body>
+</html>

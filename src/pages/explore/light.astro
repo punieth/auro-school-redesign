@@ -1,0 +1,289 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/light.css';
+import { SCHOOL_ASSETS, VERIFIED_FACTS } from '../../data/assets';
+---
+
+<BaseLayout
+  title="Prototype C: The Light — The Auro School"
+  description="Integral education, expressive typography, and diyas opening exploration for The Auro School."
+  activeRoute="light"
+  bodyClass="light-page"
+>
+  <header class="lt-header">
+    <div class="lt-header-inner">
+      <a href="#top" class="lt-brand" aria-label="The Auro School home">
+        <img src={SCHOOL_ASSETS.logoPrimary.src} alt={SCHOOL_ASSETS.logoPrimary.alt} />
+      </a>
+
+      <nav class="lt-nav" aria-label="Primary navigation">
+        <a href="#integral">Integral Education</a>
+        <a href="#lineage">Our Diyas</a>
+        <a href="#lineage">Academics</a>
+        <a href="#visit">Admissions</a>
+      </nav>
+
+      <a href="#visit" class="lt-visit-link">Visit Campus</a>
+
+      <button
+        type="button"
+        class="lt-menu-btn"
+        id="lt-menu-toggle"
+        aria-expanded="false"
+        aria-controls="lt-mobile-drawer"
+      >
+        Menu
+      </button>
+    </div>
+
+    <div class="lt-mobile-drawer" id="lt-mobile-drawer" aria-label="Mobile navigation">
+      <div class="lt-mobile-links">
+        <a href="#integral">Integral Education</a>
+        <a href="#lineage">Sri Aurobindo Lineage</a>
+        <a href="#lineage">CBSE &amp; Leadership</a>
+        <a href="#visit">Visit the Campus</a>
+      </div>
+      <a href="#visit" class="lt-btn-gold" style="width: 100%; justify-content: center;">
+        Experience the Campus →
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- OPENING ILLUMINATED HORIZON -->
+    <section class="lt-hero" aria-label="Opening typographic thesis">
+      <div class="lt-hero-inner">
+        <div class="lt-compass-wrap" aria-hidden="true">
+          <!-- Contemporary 12-ray geometric light mark (nod to The Mother's 12 virtues) -->
+          <svg class="lt-compass-svg" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="#c28629" stroke-width="0.9" opacity="0.5" />
+            <circle cx="32" cy="32" r="10" stroke="#152030" stroke-width="1" />
+            <circle cx="32" cy="32" r="3" fill="#c28629" />
+            <g stroke="#c28629" stroke-width="1" opacity="0.85">
+              <line x1="32" y1="3" x2="32" y2="14" />
+              <line x1="32" y1="50" x2="32" y2="61" />
+              <line x1="3" y1="32" x2="14" y2="32" />
+              <line x1="50" y1="32" x2="61" y2="32" />
+              <line x1="11.5" y1="11.5" x2="19.3" y2="19.3" />
+              <line x1="44.7" y1="44.7" x2="52.5" y2="52.5" />
+              <line x1="52.5" y1="11.5" x2="44.7" y2="19.3" />
+              <line x1="19.3" y1="44.7" x2="11.5" y2="52.5" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="lt-eyebrow">Integral Education · CBSE Affiliated · Kanakapura Road</p>
+        <h1 class="lt-headline">
+          Where every teacher is a <em>diya</em>, and education unfolds the whole child.
+        </h1>
+        <p class="lt-sub">
+          Inspired by Sri Aurobindo and The Mother, The Auro School brings quiet philosophical
+          depth into everyday classrooms—combining small-group mentorship with clear CBSE academic continuity.
+        </p>
+
+        <div class="lt-hero-actions">
+          <a href="#visit" class="lt-btn-indigo">Book a Campus Visit</a>
+          <a href="#integral" class="lt-visit-link">Explore the five dimensions</a>
+        </div>
+      </div>
+
+      <div class="lt-horizon-wrap">
+        <div class="lt-horizon-frame" data-clearance="approval-required">
+          <div style="position: relative;" class="asset-live-img">
+            <img src={SCHOOL_ASSETS.sunlitLibrary.src} alt={SCHOOL_ASSETS.sunlitLibrary.alt} />
+            <span class="approval-marker">IMG-096 · Student photo (Approval required)</span>
+          </div>
+          <div class="lt-horizon-fallback asset-safe-fallback">
+            <img src={SCHOOL_ASSETS.courtyardWide.src} alt={SCHOOL_ASSETS.courtyardWide.alt} />
+          </div>
+        </div>
+        <div class="lt-horizon-meta">
+          <span>Natural light, quiet study &amp; small classes (max 25 students)</span>
+          <span>AuroSchools · Sri Aurobindo Society · Founded 2024</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 2: Interactive Five Dimensions of Integral Education -->
+    <section class="lt-integral-band" id="integral">
+      <div class="lt-integral-inner">
+        <div class="lt-diagram-col">
+          <svg class="lt-rings-svg" viewBox="0 0 320 320" aria-hidden="true">
+            <circle cx="160" cy="160" r="142" class="lt-ring is-lit" data-lt-ring="physical" />
+            <circle cx="160" cy="160" r="114" class="lt-ring" data-lt-ring="vital" />
+            <circle cx="160" cy="160" r="86" class="lt-ring" data-lt-ring="mental" />
+            <circle cx="160" cy="160" r="58" class="lt-ring" data-lt-ring="psychic" />
+            <circle cx="160" cy="160" r="30" class="lt-ring" data-lt-ring="spiritual" />
+            <circle cx="160" cy="160" r="6" fill="#e0ad58" />
+          </svg>
+          <span class="lt-diagram-caption" id="lt-ring-label">01 · Physical Education</span>
+        </div>
+
+        <div>
+          <p class="lt-eyebrow" style="color: #e0ad58;">Integral Education in Daily Practice</p>
+          <h2 class="lt-integral-title">Five dimensions of growth, lived across every school week.</h2>
+
+          <div class="lt-dim-list" role="tablist" aria-label="Five dimensions of Integral Education">
+            <div class="lt-dim-item is-active" data-lt-dim="physical">
+              <button type="button" class="lt-dim-btn is-active" role="tab" aria-selected="true" data-lt-btn="physical">
+                <span class="lt-dim-num">01</span>
+                <span class="lt-dim-name">Physical</span>
+                <span class="lt-dim-tag">Strength &amp; Rhythm</span>
+              </button>
+              <div class="lt-dim-body">
+                Yoga, outdoor sports, and sunlit open-air spaces help children develop stamina, coordination, and bodily ease as a foundation for learning.
+              </div>
+            </div>
+
+            <div class="lt-dim-item" data-lt-dim="vital">
+              <button type="button" class="lt-dim-btn" role="tab" aria-selected="false" data-lt-btn="vital">
+                <span class="lt-dim-num">02</span>
+                <span class="lt-dim-name">Vital</span>
+                <span class="lt-dim-tag">Expression &amp; Feeling</span>
+              </button>
+              <div class="lt-dim-body">
+                Music, visual arts, theatre, and group collaboration refine emotional energy into creativity, empathy, and quiet self-discipline.
+              </div>
+            </div>
+
+            <div class="lt-dim-item" data-lt-dim="mental">
+              <button type="button" class="lt-dim-btn" role="tab" aria-selected="false" data-lt-btn="mental">
+                <span class="lt-dim-num">03</span>
+                <span class="lt-dim-name">Mental</span>
+                <span class="lt-dim-tag">Clarity &amp; Inquiry</span>
+              </button>
+              <div class="lt-dim-body">
+                Guided inquiry across 22 classrooms, 5 labs, and the library builds deep conceptual mastery alongside structured CBSE academic progression.
+              </div>
+            </div>
+
+            <div class="lt-dim-item" data-lt-dim="psychic">
+              <button type="button" class="lt-dim-btn" role="tab" aria-selected="false" data-lt-btn="psychic">
+                <span class="lt-dim-num">04</span>
+                <span class="lt-dim-name">Psychic</span>
+                <span class="lt-dim-tag">Sincerity &amp; Care</span>
+              </button>
+              <div class="lt-dim-body">
+                Teachers—affectionately called diyas—mentor each child individually, nurturing honesty, gratitude, and inner steadiness rather than comparison.
+              </div>
+            </div>
+
+            <div class="lt-dim-item" data-lt-dim="spiritual">
+              <button type="button" class="lt-dim-btn" role="tab" aria-selected="false" data-lt-btn="spiritual">
+                <span class="lt-dim-num">05</span>
+                <span class="lt-dim-name">Spiritual</span>
+                <span class="lt-dim-tag">Stillness &amp; Unity</span>
+              </button>
+              <div class="lt-dim-body">
+                Quiet reflection, respect for nature, and a sense of harmony with others allow children to grow with purpose—never through dogma or pressure.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 3: Lineage, Civic Credibility & Quiet Invitation -->
+    <section class="lt-lineage-section" id="lineage">
+      <div>
+        <p class="lt-eyebrow">Heritage &amp; Stewardship</p>
+        <div class="lt-lineage-media">
+          <figure>
+            <img src={SCHOOL_ASSETS.lineagePortrait.src} alt={SCHOOL_ASSETS.lineagePortrait.alt} />
+            <figcaption>Sri Aurobindo &amp; The Mother ({SCHOOL_ASSETS.lineagePortrait.id})</figcaption>
+          </figure>
+          <figure>
+            <img src={SCHOOL_ASSETS.auroComplex.src} alt={SCHOOL_ASSETS.auroComplex.alt} />
+            <figcaption>Sri Aurobindo Complex Trust ({SCHOOL_ASSETS.auroComplex.id})</figcaption>
+          </figure>
+        </div>
+        <p class="lt-monograph-quote">
+          A young school founded in 2024, anchored by the decades-long educational stewardship of Sri Aurobindo Society and Sri Aurobindo Complex Trust.
+        </p>
+      </div>
+
+      <div>
+        <div class="lt-proof-list" aria-label="Institutional credentials">
+          <div class="lt-proof-row">
+            <span class="lt-proof-k">CBSE Affiliation</span>
+            <span class="lt-proof-v">No. 831544 (Secondary Level · 2026–2031)</span>
+          </div>
+          <div class="lt-proof-row">
+            <span class="lt-proof-k">School Identifiers</span>
+            <span class="lt-proof-v">{VERIFIED_FACTS.schoolCode} · {VERIFIED_FACTS.udise}</span>
+          </div>
+          <div class="lt-proof-row">
+            <span class="lt-proof-k">Principal</span>
+            <span class="lt-proof-v">Mr. Timmanna Ganapati Hegde (29 yrs teaching)</span>
+          </div>
+          <div class="lt-proof-row">
+            <span class="lt-proof-k">Student Support</span>
+            <span class="lt-proof-v">{VERIFIED_FACTS.supportTeam}</span>
+          </div>
+          <div class="lt-proof-row">
+            <span class="lt-proof-k">Campus Scale</span>
+            <span class="lt-proof-v">{VERIFIED_FACTS.classCap} · {VERIFIED_FACTS.campusArea}</span>
+          </div>
+        </div>
+
+        <div class="lt-invite-panel" id="visit">
+          <p class="lt-eyebrow" style="margin-bottom: 0.45rem;">Campus Visits &amp; Admissions</p>
+          <h3 class="lt-serif" style="font-size: 1.85rem; font-weight: 500; margin: 0 0 0.65rem; line-height: 1.15;">
+            Experience the quiet rhythm of the campus in person.
+          </h3>
+          <p style="font-size: 0.92rem; line-height: 1.65; color: var(--slate); margin: 0 0 1.25rem;">
+            Visit Edamadu Village on Kanakapura Main Road (10 km past The Art of Living) to meet our leadership, explore the learning spaces, and discuss admissions openly.
+          </p>
+          <a href="#visit" class="lt-btn-indigo">Schedule a Campus Visit →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lt-footer-note">
+    <span>Prototype C · The Light — Exploratory Opening Study (Not Production)</span>
+    <span>The Auro School · {VERIFIED_FACTS.locationShort}</span>
+  </footer>
+</BaseLayout>
+
+<script>
+  const ltMenuBtn = document.getElementById('lt-menu-toggle');
+  const ltDrawer = document.getElementById('lt-mobile-drawer');
+  ltMenuBtn?.addEventListener('click', () => {
+    const open = ltDrawer?.classList.toggle('is-open');
+    ltMenuBtn.setAttribute('aria-expanded', String(Boolean(open)));
+    ltMenuBtn.textContent = open ? 'Close' : 'Menu';
+  });
+
+  const dimBtns = document.querySelectorAll<HTMLButtonElement>('[data-lt-btn]');
+  const dimItems = document.querySelectorAll<HTMLElement>('[data-lt-dim]');
+  const rings = document.querySelectorAll<SVGCircleElement>('[data-lt-ring]');
+  const ringLabel = document.getElementById('lt-ring-label');
+  const ringLabels: Record<string, string> = {
+    physical: '01 · Physical Education',
+    vital: '02 · Vital & Creative Education',
+    mental: '03 · Mental Clarity & Inquiry',
+    psychic: '04 · Psychic Sincerity & Care',
+    spiritual: '05 · Spiritual Stillness & Unity',
+  };
+
+  dimBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.ltBtn || 'physical';
+      dimBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      dimItems.forEach((item) => {
+        item.classList.toggle('is-active', item.dataset.ltDim === key);
+      });
+      rings.forEach((r) => {
+        r.classList.toggle('is-lit', r.dataset.ltRing === key);
+      });
+      if (ringLabel) {
+        ringLabel.textContent = ringLabels[key];
+      }
+    });
+  });
+</script>

@@ -1,0 +1,130 @@
+---
+interface Props {
+  active?: 'index' | 'courtyard' | 'wonder' | 'light';
+}
+const { active = 'index' } = Astro.props;
+---
+
+<aside class="policy-bar" aria-label="Internal Phase 3 Prototype Switcher">
+  <div class="policy-bar-inner">
+    <div class="policy-routes">
+      <a href="/explore" class={active === 'index' ? 'is-active' : ''}>Explore</a>
+      <span class="sep">/</span>
+      <a href="/explore/courtyard" class={active === 'courtyard' ? 'is-active' : ''}>A · Courtyard</a>
+      <a href="/explore/wonder" class={active === 'wonder' ? 'is-active' : ''}>B · Wonder</a>
+      <a href="/explore/light" class={active === 'light' ? 'is-active' : ''}>C · Light</a>
+    </div>
+    <div class="policy-controls">
+      <span class="policy-note">Private Exploration</span>
+      <button type="button" id="asset-mode-toggle" class="policy-toggle" aria-pressed="false">
+        <span class="dot"></span>
+        <span id="asset-mode-label">Internal Media (Approval Flagged)</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .policy-bar {
+    position: relative;
+    z-index: 60;
+    background: #16181a;
+    color: #e6e1d6;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .policy-bar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0.45rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .policy-routes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .policy-routes a {
+    color: #b7b2a8;
+    text-decoration: none;
+    transition: color 180ms ease;
+    white-space: nowrap;
+  }
+  .policy-routes a:hover,
+  .policy-routes a.is-active {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .sep {
+    color: #55595e;
+  }
+  .policy-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .policy-note {
+    color: #8f8b82;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.65rem;
+  }
+  .policy-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f3ede0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.22rem 0.6rem;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: background 180ms ease;
+  }
+  .policy-toggle:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .policy-toggle .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #e5a94c;
+  }
+  :global(html[data-asset-mode="external-safe"]) .policy-toggle .dot {
+    background: #62c48c;
+  }
+  @media (max-width: 640px) {
+    .policy-note {
+      display: none;
+    }
+    .policy-bar-inner {
+      padding: 0.45rem 0.9rem;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('asset-mode-toggle');
+  const label = document.getElementById('asset-mode-label');
+  const syncMode = (mode: string) => {
+    document.documentElement.setAttribute('data-asset-mode', mode);
+    if (btn && label) {
+      const isSafe = mode === 'external-safe';
+      btn.setAttribute('aria-pressed', String(isSafe));
+      label.textContent = isSafe ? 'External-Safe Mode (No Student Photos)' : 'Internal Media (Approval Flagged)';
+    }
+  };
+  const saved = sessionStorage.getItem('auro-asset-mode') || 'internal';
+  syncMode(saved);
+  btn?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-asset-mode') === 'external-safe' ? 'internal' : 'external-safe';
+    sessionStorage.setItem('auro-asset-mode', next);
+    syncMode(next);
+  });
+</script>
